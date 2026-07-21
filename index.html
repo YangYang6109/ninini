@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>单设备动态二维码识别工具</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script src="./assets/capture-context.js" defer></script>
+</head>
+<body>
+  <main class="page-shell landing">
+    <section class="hero-card">
+      <div class="byline byline-landing" aria-label="署名">
+        <span class="portal-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>By: YYz00610</span>
+      </div>
+      <h1>请选择你要使用的方式</h1>
+      <p class="lead">手机可直接用摄像头扫码，电脑可通过共享屏幕识别二维码。二维码内容变化时，两端都会生成新的编号；链接正文默认折叠，复制按钮会显示当前结果是否待复制、已复制有效或已经更新。</p>
+
+      <div class="choice-grid" aria-label="选择设备类型">
+        <a class="choice-card" href="./mobile.html">
+          <span class="choice-icon choice-icon-qr" aria-hidden="true"></span>
+          <span class="choice-title">移动端</span>
+          <span class="choice-text">打开手机摄像头扫描动态二维码，以最新编号和复制状态核对链接有效性。</span>
+        </a>
+        <a class="choice-card" href="./pc.html">
+          <span class="choice-icon choice-icon-screen" aria-hidden="true"></span>
+          <span class="choice-title">电脑端</span>
+          <span class="choice-text">共享屏幕后自动识别动态二维码，并显示最新编号与三态复制提示。</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

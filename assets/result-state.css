@@ -1,0 +1,114 @@
+﻿.result-preview {
+  margin-bottom: 12px;
+}
+
+.preview-toggle {
+  width: 100%;
+  min-height: 42px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-color: transparent;
+  background: #e8e8ed;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.preview-toggle:not(:disabled):hover {
+  background: #dedee4;
+}
+
+.preview-toggle::after {
+  content: "⌄";
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 160ms ease;
+}
+
+.preview-toggle[aria-expanded="true"]::after,
+.preview-toggle[data-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.result-preview-body {
+  margin-top: 12px;
+}
+
+.result-preview-body[hidden] {
+  display: none !important;
+}
+
+.result-preview-body textarea {
+  margin: 0;
+}
+
+.update-notice[data-state="new"] {
+  border-color: rgba(96, 165, 250, 0.48);
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--accent);
+}
+
+.update-notice[data-state="updated"] {
+  border-color: rgba(183, 110, 0, 0.32);
+  background: rgba(183, 110, 0, 0.08);
+  color: var(--warning);
+}
+
+.update-notice[data-state="copied"] {
+  border-color: rgba(29, 143, 95, 0.30);
+  background: rgba(29, 143, 95, 0.08);
+  color: var(--success);
+}
+
+#copyBtn {
+  transition: transform 140ms ease, filter 140ms ease, opacity 140ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#copyBtn[data-copy-state="new"],
+#copyBtn.copy-state-new {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(37, 120, 242, 0.24);
+}
+
+#copyBtn[data-copy-state="valid"],
+#copyBtn.copy-state-valid {
+  background: var(--success);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(22, 134, 93, 0.24);
+}
+
+#copyBtn[data-copy-state="updated"],
+#copyBtn.copy-state-updated {
+  background: var(--warning);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.28);
+  animation: copy-state-pulse 700ms ease-out;
+}
+
+#copyBtn[data-copy-state="empty"],
+#copyBtn.copy-state-empty {
+  background: #e8e8ed;
+  border-color: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+
+@keyframes copy-state-pulse {
+  0% { transform: scale(0.985); }
+  45% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 430px) {
+  .top-nav { align-items: flex-start; flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #copyBtn[data-copy-state="updated"],
+  #copyBtn.copy-state-updated {
+    animation: none;
+  }
+}
